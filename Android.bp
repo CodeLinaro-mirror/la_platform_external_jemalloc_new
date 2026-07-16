@@ -16,6 +16,7 @@
 
 package {
     default_applicable_licenses: ["external_jemalloc_new_license"],
+    default_visibility: [":__subpackages__"],
 }
 
 // Added automatically by a large-scale-change that took the approach of
@@ -34,7 +35,6 @@ package {
 // See: http://go/android-license-faq
 license {
     name: "external_jemalloc_new_license",
-    visibility: [":__subpackages__"],
     license_kinds: [
         "SPDX-license-identifier-Apache-2.0",
         "SPDX-license-identifier-BSD",
@@ -45,6 +45,12 @@ license {
     license_text: [
         "COPYING",
     ],
+}
+
+filegroup {
+    name: "libjemalloc5_notice",
+    srcs: ["COPYING"],
+    visibility: ["//external/musl"],
 }
 
 common_cflags = [
@@ -215,6 +221,14 @@ cc_library {
     apex_available: [
         "//apex_available:platform",
         "com.android.runtime",
+    ],
+    visibility: [
+        "//bionic/libc",
+        "//build/kati:__subpackages__",
+        "//external/musl",
+        "//external/ninja",
+        "//external/stg",
+        "//frameworks/libs/native_bridge_support/android_api/libc",
     ],
 }
 
