@@ -199,7 +199,12 @@
 /* #undef LG_QUANTUM */
 
 /* One page is 2^LG_PAGE bytes. */
+#if defined(__linux__) && defined(__aarch64__)
+/* Support Linux AArch64 kernels with 4 KiB, 16 KiB, or 64 KiB pages. */
+#define LG_PAGE 14
+#else
 #define LG_PAGE 12
+#endif
 
 /*
  * One huge page is 2^LG_HUGEPAGE bytes.  Note that this is defined even if the
